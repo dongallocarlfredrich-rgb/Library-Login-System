@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="brand-icon">📚</div>
+      <h1>Library System</h1>
+      <p class="subtitle">Sign in to manage your library</p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Enter username" required>
+
+        <label for="password">Password</label>
+        <div class="password-box">
+          <input id="password" type="password" placeholder="Enter password" required>
+          <button type="button" id="togglePassword">Show</button>
+        </div>
+
+        <div class="login-options">
+          <label class="remember"><input id="rememberMe" type="checkbox"> Remember me</label>
+        </div>
+
+        <button class="primary-btn full" type="submit">Login</button>
+        <p id="loginError" class="error"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">📚</div>
+        <div>
+          <strong>LibraSys</strong>
+          <small>Library Management</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-link active" data-section="dashboard">🏠 <span>Dashboard</span></button>
+        <button class="nav-link" data-section="books">📖 <span>Books</span></button>
+        <button class="nav-link" data-section="members">👥 <span>Members</span></button>
+        <button class="nav-link" data-section="borrow">🔄 <span>Borrow / Return</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button id="logoutBtn" class="logout-btn">↪ <span>Logout</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle">Welcome back, Librarian.</p>
+        </div>
+        <div class="user-menu">
+          <div class="avatar">A</div>
+          <div>
+            <strong>Admin</strong>
+            <small>Librarian</small>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="content-section active-section">
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon blue">📚</span><div><small>Total Books</small><strong id="totalBooks">0</strong></div></div>
+          <div class="stat-card"><span class="stat-icon green">👥</span><div><small>Members</small><strong id="totalMembers">0</strong></div></div>
+          <div class="stat-card"><span class="stat-icon orange">🔄</span><div><small>Borrowed</small><strong id="borrowedBooks">0</strong></div></div>
+          <div class="stat-card"><span class="stat-icon purple">✓</span><div><small>Available</small><strong id="availableBooks">0</strong></div></div>
+        </div>
+      </section>
+
+      <section id="books" class="content-section">
+        <div class="toolbar">
+          <div class="search"><span>🔎</span><input id="bookSearch" placeholder="Search books..."></div>
+          <button class="primary-btn" data-action="addBook">+ Add Book</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="booksTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="members" class="content-section">
+        <div class="toolbar">
+          <div class="search"><span>🔎</span><input id="memberSearch" placeholder="Search members..."></div>
+          <button class="primary-btn" data-action="addMember">+ Add Member</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Actions</th></tr></thead>
+              <tbody id="membersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="borrow" class="content-section">
+        <div class="toolbar">
+          <div class="search"><span>🔎</span><input id="transactionSearch" placeholder="Search transactions..."></div>
+          <button class="primary-btn" data-action="borrow">+ Borrow Book</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Transaction</th><th>Book</th><th>Member</th><th>Borrowed</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="transactionsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add</h3>
+        <button id="closeModal" class="close-btn">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
